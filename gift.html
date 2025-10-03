@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Boyfriend's Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef, #fecfef, #a6c1ee);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      text-align: center;
+      color: #fff;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+      margin-bottom: 40px;
+      font-size: 2.5rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .flashcard-container {
+      perspective: 1000px;
+    }
+
+    .flashcard {
+      width: 320px;
+      max-width: 90vw;
+      height: 220px;
+      background: linear-gradient(145deg, #ffffff, #f0f0f0);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3), 0 5px 15px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 400;
+      text-align: center;
+      padding: 25px;
+      cursor: pointer;
+      transition: all 0.6s ease;
+      transform-style: preserve-3d;
+      user-select: none;
+      position: relative;
+    }
+
+    .flashcard:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .flashcard.changing {
+      transform: scale(0.95) rotateY(5deg);
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard .front,
+    .flashcard .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      transition: all 0.4s ease;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .flashcard .back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #ffe0e0, #ffb3ba);
+      font-size: 2rem;
+    }
+
+    .navigation {
+      margin-top: 20px;
+    }
+
+    .navigation button {
+      background: #ff6b6b;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      margin: 0 10px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .navigation button:hover {
+      background: #ff4757;
+    }
+
+    #counter {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #fff;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy Boyfriend's Day and 60 Days of Being Together</h1>
+
+  <div class="flashcard-container">
+    <div class="flashcard" id="flashcard">
+      <div class="front" id="front">Loading...</div>
+      <div class="back" id="back">💖</div>
+    </div>
+    <div id="counter">1 out of 60</div>
+  </div>
+
+  <div class="navigation">
+    <button onclick="prevCard()">Previous</button>
+    <button onclick="nextCard()">Next</button>
+  </div>
+
+  <script>
+    const points = [
+      "You are always trying to help me grow by changing what’s wrong in me.",
+      "You realise what’s wrong with yourself and work to change that, which inspires me.",
+      "You care about people’s insecurities and handle them delicately.",
+      "You’re the friendliest soul I have ever seen and can befriend a stranger with ease.",
+      "You have a lot of patience and never lose your cool.",
+      "You never get irritated whenever I stop to take a photo of something.",
+      "You never get tired of me, no matter how long we’re together.",
+      "You tolerate my overthinking, no matter how hard it may be.",
+      "You always make sure everyone around you feels included and looked after.",
+      "You refill everyone’s plate when we go out to eat.",
+      "You let me bully you.",
+      "You keep the child in me alive.",
+      "I love to see you be a dog magnet.",
+      "You write the most beautiful shayari; you’re my favourite shayar.",
+      "You give me the prettiest flowers.",
+      "You give the best hugs, the kind that heal everything.",
+      "You give the best kisses.",
+      "You have a way of making even silence feel meaningful.",
+      "You keep surprising me with little gestures of love and care.",
+      "You’re everything I dreamt of in a person.",
+      "I learn so much from you every single day.",
+      "I am a happy person with you; you bring out my best self.",
+      "You make me feel safe and protected no matter where we are.",
+      "You give me butterflies whenever you do anything remotely sexy.",
+      "You make everything feel better just by being there.",
+      "You make me feel like I want to spend all my days with you.",
+      "You make even an ordinary walk feel full of life and energy.",
+      "You keep my heart soft and my hopes alive.",
+      "You make my world feel lighter and more colourful.",
+      "You’re my ANC — when I’m in your arms, the noise of the world gets cancelled.",
+      "I love when you hold my hand in the crowd.",
+      "I love getting wet in the rain holding your hand.",
+      "I love getting wet in the rain and kissing you.",
+      "I love starting and ending my day with kissing you.",
+      "I love feeding you and it makes me happy and comforted.",
+      "I love when you feed me.",
+      "I love resting on your shoulder or hand; it brings me unreal peace.",
+      "I love seeing you do stupid things with me.",
+      "I love when you go out of your way to make me smile.",
+      "I love going on dates with you.",
+      "I love when you notice the small things I like without me saying it.",
+      "I love that you don’t judge me for my quirks.",
+      "I love when you support my dreams and ask me to dream bigger.",
+      "I love watching you talk passionately about things you love.",
+      "I love getting to know you more and more deeply.",
+      "You make me want to be a better person.",
+      "You’ve taught me the value of patience and friendship.",
+      "You bring calm to my chaos.",
+      "You’re my safest place and my biggest adventure at the same time.",
+      "You’ve become my favourite part of every day.",
+      "You’ve shown me what real love and happiness feels like.",
+      "You’ve taught me that love can be gentle and exciting at once.",
+      "You’ve shown me how beautiful it is to grow together.",
+      "You’ve given me memories that I will always treasure.",
+      "You’ve shown me that happiness can be simple.",
+      "You’ve given me hope and comfort when I felt low.",
+      "You’ve made me realise how special it is to be truly seen.",
+      "You’ve shown me that home can be a person.",
+      "You’ve made my life a hundred times richer just by being in it.",
+      "You are my favourite person and my peace, all in one."
+    ];
+
+    let current = 0;
+
+    const front = document.getElementById('front');
+    const flashcard = document.getElementById('flashcard');
+    const counter = document.getElementById('counter');
+
+    function showCard(index) {
+      flashcard.classList.add('changing');
+      front.style.opacity = 0;
+      setTimeout(() => {
+        front.textContent = points[index];
+        flashcard.classList.remove('flipped'); // reset flip when changing card
+        counter.textContent = (index + 1) + " out of " + points.length;
+        front.style.opacity = 1;
+        setTimeout(() => {
+          flashcard.classList.remove('changing');
+        }, 200);
+      }, 150);
+    }
+
+    function nextCard() {
+      current = (current + 1) % points.length;
+      showCard(current);
+    }
+
+    function prevCard() {
+      current = (current - 1 + points.length) % points.length;
+      showCard(current);
+    }
+
+    flashcard.addEventListener('click', () => {
+      flashcard.classList.toggle('flipped');
+    });
+
+    // Initialize first card
+    showCard(current);
+
+    // Swipe functionality for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    flashcard.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    flashcard.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleGesture();
+    });
+
+    function handleGesture() {
+      if (touchEndX < touchStartX - 50) nextCard();
+      if (touchEndX > touchStartX + 50) prevCard();
+    }
+  </script>
+</body>
+</html>
